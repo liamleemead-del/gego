@@ -79,7 +79,7 @@ func (s *Server) setupRoutes() {
 
 	api.GET("/prompts", s.listPrompts)
 	api.GET("/prompts/:id", s.getPrompt)
-	// api.POST("/prompts", s.createPrompt)
+	api.POST("/prompts", s.createPrompt)
 	// api.PUT("/prompts/:id", s.updatePrompt)
 	// api.DELETE("/prompts/:id", s.deletePrompt)
 

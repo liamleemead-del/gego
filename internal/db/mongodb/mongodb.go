@@ -142,7 +142,7 @@ func (m *MongoDB) GetPrompt(ctx context.Context, id string) (*models.Prompt, err
 		UpdatedAt: getTime(doc, "updated_at"),
 	}
 
-	if tags, ok := doc["tags"].([]interface{}); ok {
+	if tags, ok := doc["tags"].(primitive.A); ok {
 		for _, t := range tags {
 			if str, ok := t.(string); ok {
 				prompt.Tags = append(prompt.Tags, str)
@@ -192,7 +192,7 @@ func (m *MongoDB) ListPrompts(ctx context.Context, enabled *bool) ([]*models.Pro
 		}
 
 		// Handle optional fields
-		if tags, ok := doc["tags"].([]interface{}); ok {
+		if tags, ok := doc["tags"].(primitive.A); ok {
 			for _, t := range tags {
 				if str, ok := t.(string); ok {
 					prompt.Tags = append(prompt.Tags, str)
